@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://jgrcaf50vjun"]
+
+[ext_resource type="Script" uid="uid://c15amhhdbfp0b" path="res://core/Item_pickups/item_spawner/item_spawner.gd" id="1_1vxr3"]
+
+[node name="Item_spawner" type="Node3D" unique_id=1137149065]
+script = ExtResource("1_1vxr3")
+
+[node name="item_respawn_timer" type="Timer" parent="." unique_id=1884096934]
+wait_time = 60.0
+autostart = true

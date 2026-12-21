@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://77bwcxgnt2wn"]
+
+[ext_resource type="Script" uid="uid://bd2fys7pbxh46" path="res://core/Item_pickups/base/item_pickup.gd" id="1_811s2"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_r2g55"]
+size = Vector3(2, 2, 3)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_d2g8c"]
+albedo_color = Color(0.946888, 0.89232945, 1.540184e-06, 1)
+emission_enabled = true
+emission = Color(1, 0.88, 0.08, 1)
+emission_energy_multiplier = 5.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_h5rnn"]
+
+[node name="Ammo" type="Node3D" unique_id=1401878722]
+
+[node name="Item_Pickup" type="Node3D" parent="." unique_id=1970188791]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+script = ExtResource("1_811s2")
+buff_amount = 100
+
+[node name="Area3D" type="Area3D" parent="Item_Pickup" unique_id=1681940227]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Item_Pickup/Area3D" unique_id=827359164]
+shape = SubResource("BoxShape3D_r2g55")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Item_Pickup" unique_id=1803682017]
+layers = 2
+material_override = SubResource("StandardMaterial3D_d2g8c")
+mesh = SubResource("BoxMesh_h5rnn")
+
+[connection signal="body_entered" from="Item_Pickup/Area3D" to="Item_Pickup" method="_on_area_3d_body_entered"]

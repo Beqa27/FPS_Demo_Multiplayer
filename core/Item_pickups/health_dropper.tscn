@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://bh5c6554tp4c1"]
+
+[ext_resource type="PackedScene" uid="uid://jgrcaf50vjun" path="res://core/Item_pickups/item_spawner/item_spawner.tscn" id="1_7w8hb"]
+[ext_resource type="PackedScene" uid="uid://dqwvo4road1f2" path="res://core/Item_pickups/health.tscn" id="2_6nf04"]
+
+[node name="HealthDropper" type="Node3D" unique_id=1927101588]
+
+[node name="Item_spawner" parent="." unique_id=1137149065 instance=ExtResource("1_7w8hb")]
+pickup_scene = ExtResource("2_6nf04")
+respawn_time = 10.0

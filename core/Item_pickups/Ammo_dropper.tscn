@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://5s3db68ovl34"]
+
+[ext_resource type="PackedScene" uid="uid://jgrcaf50vjun" path="res://core/Item_pickups/item_spawner/item_spawner.tscn" id="1_oyt5q"]
+[ext_resource type="PackedScene" uid="uid://77bwcxgnt2wn" path="res://core/Item_pickups/ammo.tscn" id="2_4tl0i"]
+
+[node name="AmmoDropper" type="Node3D" unique_id=173704187]
+
+[node name="Item_spawner" parent="." unique_id=1137149065 instance=ExtResource("1_oyt5q")]
+pickup_scene = ExtResource("2_4tl0i")
+respawn_time = 10.0

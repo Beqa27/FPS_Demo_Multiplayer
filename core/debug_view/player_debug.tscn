@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://ccytmuxrh6yh8"]
+
+[ext_resource type="Script" uid="uid://ed8pqi62fda6" path="res://core/debug_view/player_debug.gd" id="1_668rg"]
+
+[node name="player_debug" type="Camera3D" unique_id=31063990]
+fov = 105.0
+script = ExtResource("1_668rg")

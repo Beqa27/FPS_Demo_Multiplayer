@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://cg4gr78du34f2"]
+
+[ext_resource type="Script" uid="uid://bd2fys7pbxh46" path="res://core/Item_pickups/base/item_pickup.gd" id="1_3et8c"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_r2g55"]
+size = Vector3(2, 2, 3)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_52hd7"]
+albedo_color = Color(0.97465163, 0.21043256, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_pmjax"]
+
+[node name="Item_Pickup" type="Node3D" unique_id=1970188791]
+script = ExtResource("1_3et8c")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=1681940227]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=827359164]
+shape = SubResource("BoxShape3D_r2g55")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1803682017]
+layers = 2
+material_override = SubResource("StandardMaterial3D_52hd7")
+mesh = SubResource("BoxMesh_pmjax")
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]
