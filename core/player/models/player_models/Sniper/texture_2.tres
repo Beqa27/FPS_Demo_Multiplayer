@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://dlpq8uk2glxcq"]
+
+[ext_resource type="Texture2D" uid="uid://4itnv7eechtd" path="res://core/player/models/player_models/Sniper/head.png" id="1_dnrqq"]
+
+[resource]
+resource_name = "texture_2"
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.9063318, 0.9063318, 0.9063318, 1)
+albedo_texture = ExtResource("1_dnrqq")
+emission_enabled = true

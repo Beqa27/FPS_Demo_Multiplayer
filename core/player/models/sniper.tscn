@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://bc6p6grgluyrj"]
+
+[ext_resource type="PackedScene" uid="uid://2qq8cdr5xar1" path="res://core/player/models/sniper.glb" id="1_0o5en"]
+
+[node name="sniper" type="Node3D" unique_id=870092499]
+
+[node name="Sketchfab_Scene" parent="." unique_id=154099783 instance=ExtResource("1_0o5en")]
+transform = Transform3D(-0.007, 0, -1.0569706e-09, 0, 0.007, 0, 1.0569706e-09, 0, -0.007, 0, 0, -0.14740598)
+
+[node name="Muzzle" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.078, -1.035)

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="CharacterStats" format=3 uid="uid://cftxx24pfe0te"]
+
+[ext_resource type="Script" uid="uid://du8sro8lejrde" path="res://core/player/scripts/stats/character_stats.gd" id="1_stats"]
+
+[resource]
+script = ExtResource("1_stats")
+display_name = "Scout"
+speed = 20.0
+acceleration = 0.4
+decceleration = 2.0
+max_health = 75.0
+jump_velocity = 7.0
+air_control = 0.06
+weapon_spray = 5.0
+weapon_range = 30.0
+fire_rate = 0.05
+weapon_damage = 6.0
+bullet_amount = 70
+weapon_kick_strength = 1.4
+weapon_shot_frequency = 20.0
