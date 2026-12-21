@@ -1,0 +1,401 @@
+[gd_scene format=4 uid="uid://v022t7jedn8v"]
+
+[ext_resource type="Script" uid="uid://djq8wqw4wyp35" path="res://core/player/scripts/mouse_capture.gd" id="1_bq184"]
+[ext_resource type="Script" uid="uid://bjkpdjx0u1e8t" path="res://core/player/scripts/camera_controller.gd" id="1_h46vi"]
+[ext_resource type="Script" uid="uid://culjsx3l6w6p3" path="res://core/player/scripts/PlayerController.gd" id="1_ll17t"]
+[ext_resource type="Script" uid="uid://div1i0nskoqbj" path="res://core/player/scripts/models_apply_network/dynamic_class_model.gd" id="2_r473x"]
+[ext_resource type="Script" uid="uid://dvia2t8ibcuy0" path="res://core/player/scripts/weapon_hold.gd" id="3_e7l0y"]
+[ext_resource type="AudioStream" uid="uid://dbahcafa4go2" path="res://core/player/SFX/SFX_AmmoPick.MP3" id="4_540dg"]
+[ext_resource type="Script" uid="uid://b4ehsmpg4ar4c" path="res://core/player/scripts/dash.gd" id="4_qjudb"]
+[ext_resource type="AudioStream" uid="uid://bs0juwchaf48i" path="res://core/player/SFX/SFX_Heal.MP3" id="5_4yh11"]
+[ext_resource type="Script" uid="uid://byjiipkh71dtt" path="res://core/player/scripts/gun_logic.gd" id="5_xttum"]
+[ext_resource type="AudioStream" uid="uid://cxemuoqjufqb2" path="res://core/player/SFX/SFX_dash.MP3" id="6_w63ho"]
+[ext_resource type="Texture2D" uid="uid://db17gu4imqgao" path="res://core/player/ui_tmp/crosshair.png" id="7_krwir"]
+[ext_resource type="AudioStream" uid="uid://cqeye44jelica" path="res://core/player/SFX/SFX_dash_refil.MP3" id="7_n6yr7"]
+[ext_resource type="Script" uid="uid://d01xtnk7erfrm" path="res://core/player/ui_tmp/label.gd" id="8_c8kf1"]
+[ext_resource type="AudioStream" uid="uid://dvw228g6q1xc0" path="res://core/player/SFX/SFXsniper.mp3" id="9_pkfod"]
+[ext_resource type="AudioStream" uid="uid://b3jvucbuv2onv" path="res://core/player/SFX/SFX_minigun.MP3" id="9_sghtj"]
+[ext_resource type="Script" uid="uid://bdr32ct3lk3kd" path="res://core/player/health_ui.gd" id="13_jdt4a"]
+[ext_resource type="Script" uid="uid://bqmjce8m0rt6h" path="res://core/player/scripts/cards_ui.gd" id="14_cards"]
+[ext_resource type="Script" uid="uid://d2c6q14sa6lcn" path="res://core/player/ui_tmp/cards_2.gd" id="17_x77vg"]
+[ext_resource type="Script" uid="uid://y58w6hjn3476" path="res://core/player/scripts/damage_vignette.gd" id="18_vignette"]
+[ext_resource type="Script" uid="uid://ds35jnlopp3ut" path="res://core/player/ui_tmp/nametag.gd" id="20_s7c8a"]
+[ext_resource type="Script" uid="uid://g4p7cqqwtkbl" path="res://core/player/ui_tmp/name_entry.gd" id="21_nameentry"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_0jqwd"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_mg6ii"]
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_x77vg"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath(".:rotation")
+properties/1/spawn = true
+properties/1/replication_mode = 1
+properties/2/path = NodePath(".:class_id")
+properties/2/spawn = true
+properties/2/replication_mode = 2
+properties/3/path = NodePath(".:is_dead")
+properties/3/spawn = true
+properties/3/replication_mode = 2
+properties/4/path = NodePath(".:player_name")
+properties/4/spawn = true
+properties/4/replication_mode = 2
+
+[sub_resource type="AudioStreamMP3" id="AudioStreamMP3_n6yr7"]
+data = PackedByteArray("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mLy/5wGJjla1ACK/RxAZrlzGjP/7skSTAAPkOU3VYeAChEfpl6w8AFXRBSBZrQADbq9mdzWAACiteb1kYtSASxhwCIJb3/8AmDEBWPGHHw4yJTaXf/+YEwYQC2EQAWSUrpNedFUv//+l4/YYFgZznTgWUxlwcsv///3AYggsiI0NHlK59qtAyqlmpd////89LJZS3Pz3jvW8t0v46//////x7nf0FUlgeApX+nRiEBFhMVKiH///zwVPHQk08FWHQA0ISiGQiIREOxaHACDRvwXBMIbByHLzICQSqBJgKA9aSCM4WQCgQT3EjGaNLmfffnQYNwPkBhy9y9t78ioMHeFOrKAV2wn//xho4FLEmGipZcJxoCZ1///oDGHp5P6rA1l+2tT96IuT///+lbLS1Yt4eMgiXpILL7SKVQ9BP////yqW9ciW09PF6Zynpaa6Lit2hmAoG//////t1LNJY+xXzr5w1D0AyqIyGGYrAVLEv///////+65h/833P/7rta1Vyq8q8rcrZ1u/5y0/Yc/KlQRARYHgKVBEBExBTUUzLjEwMSAoYmV0YSAyKaqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqv/7smQAD/AAAGkHAAAIAAANIOAAAQAAAaQAAAAgAAA0gAAABExBTUUzLjEwMSAoYmV0YSAyKaqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqTEFNRTMuMTAxIChiZXRhIDIpqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqg==")
+
+[sub_resource type="Shader" id="Shader_damage_vignette"]
+code = "shader_type canvas_item;
+
+uniform vec4 vignette_color : source_color = vec4(1.0, 0.05, 0.05, 1.0);
+uniform float intensity : hint_range(0.0, 1.0) = 0.0;
+uniform float inner_radius : hint_range(0.0, 2.0) = 0.5;
+uniform float outer_radius : hint_range(0.0, 2.0) = 1.15;
+
+void fragment() {
+	vec2 centered = UV - vec2(0.5);
+	float dist = length(centered) * 2.0;
+	float edge = smoothstep(inner_radius, outer_radius, dist);
+	COLOR = vec4(vignette_color.rgb, vignette_color.a * edge * intensity);
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_damage_vignette"]
+shader = SubResource("Shader_damage_vignette")
+shader_parameter/vignette_color = Color(1, 0.05, 0.05, 1)
+shader_parameter/intensity = 0.0
+shader_parameter/inner_radius = 0.5
+shader_parameter/outer_radius = 1.15
+
+[node name="player" type="CharacterBody3D" unique_id=158637923 node_paths=PackedStringArray("camera_controller", "mouse_capture")]
+collision_layer = 3
+script = ExtResource("1_ll17t")
+debug = true
+camera_controller = NodePath("head")
+mouse_capture = NodePath("Components/MouseCapture")
+
+[node name="Dynamic_class_model" type="Node3D" parent="." unique_id=590948201]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+visible = false
+script = ExtResource("2_r473x")
+class_model_uids = {
+1: "uid://bj27xs6trxwau",
+2: "uid://dunueem30vmn3",
+3: "uid://cdhmtdp0aon6d"
+}
+model_scale = 3.0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=14403130]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0243775, 0)
+visible = false
+layers = 2
+mesh = SubResource("CapsuleMesh_0jqwd")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1665087154]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0243775, 0)
+shape = SubResource("CapsuleShape3D_mg6ii")
+
+[node name="head" type="Node3D" parent="." unique_id=1200867227 node_paths=PackedStringArray("player_controller", "component_mouse_capture")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+script = ExtResource("1_h46vi")
+debug = null
+player_controller = NodePath("..")
+component_mouse_capture = NodePath("../Components/MouseCapture")
+tilt_lower_limit = null
+tilt_upper_limit = null
+
+[node name="Camera3D" type="Camera3D" parent="head" unique_id=1794243121]
+fov = 105.0
+
+[node name="weapon_hitscan" type="RayCast3D" parent="head/Camera3D" unique_id=962679296]
+target_position = Vector3(0, 0, 0)
+collision_mask = 6
+
+[node name="weapon_hold" type="Marker3D" parent="head/Camera3D" unique_id=2047135458 node_paths=PackedStringArray("player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.46688318, -0.48803222, -0.3809563)
+script = ExtResource("3_e7l0y")
+player = NodePath("../../..")
+class_weapon_uids = {
+"Scout": "uid://cm5owfad5dcdi",
+"Sniper": "uid://bc6p6grgluyrj",
+"Tank": "uid://cegwwcvpi61ni"
+}
+
+[node name="Components" type="Node" parent="." unique_id=1257974906]
+
+[node name="PickUpSFX" type="Node" parent="Components" unique_id=1529304952]
+
+[node name="SFX_Ammo_Pick" type="AudioStreamPlayer3D" parent="Components/PickUpSFX" unique_id=1210239384]
+stream = ExtResource("4_540dg")
+bus = &"sfx"
+
+[node name="SFX_Health" type="AudioStreamPlayer3D" parent="Components/PickUpSFX" unique_id=1087469518]
+stream = ExtResource("5_4yh11")
+bus = &"sfx"
+
+[node name="ears" type="Node" parent="Components" unique_id=43731809]
+
+[node name="player_ears" type="AudioListener3D" parent="Components/ears" unique_id=1140684114]
+current = true
+
+[node name="MouseCapture" type="Node" parent="Components" unique_id=264325809]
+script = ExtResource("1_bq184")
+
+[node name="dash" type="Node" parent="Components" unique_id=1710781152 node_paths=PackedStringArray("player")]
+script = ExtResource("4_qjudb")
+player = NodePath("../..")
+
+[node name="cooldown" type="Timer" parent="Components/dash" unique_id=783623295]
+
+[node name="duraiton" type="Timer" parent="Components/dash" unique_id=1511085279]
+wait_time = 0.3
+
+[node name="sfx_dash" type="AudioStreamPlayer3D" parent="Components/dash" unique_id=55897513]
+stream = ExtResource("6_w63ho")
+bus = &"sfx"
+
+[node name="sfx_dash_refil" type="AudioStreamPlayer3D" parent="Components/dash" unique_id=1542213961]
+stream = ExtResource("7_n6yr7")
+volume_db = -10.624
+bus = &"sfx"
+
+[node name="multiplayer_stuff" type="Node" parent="Components" unique_id=1906876967]
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="Components/multiplayer_stuff" unique_id=225040932]
+root_path = NodePath("../../..")
+replication_config = SubResource("SceneReplicationConfig_x77vg")
+
+[node name="GunLogic" type="Node" parent="Components" unique_id=927657614]
+script = ExtResource("5_xttum")
+gun_sounds = Array[AudioStream]([SubResource("AudioStreamMP3_n6yr7"), ExtResource("9_sghtj"), ExtResource("9_pkfod")])
+
+[node name="firerate" type="Timer" parent="Components/GunLogic" unique_id=1520864959]
+
+[node name="sfx_guns" type="AudioStreamPlayer3D" parent="Components/GunLogic" unique_id=1770300711]
+bus = &"sfx"
+
+[node name="DamageVignette" type="Control" parent="Components" unique_id=870239101]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("18_vignette")
+
+[node name="Vignette" type="ColorRect" parent="Components/DamageVignette" unique_id=870239102]
+material = SubResource("ShaderMaterial_damage_vignette")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="UI_crosshair" type="Control" parent="Components" unique_id=1532087977]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TextureRect" type="TextureRect" parent="Components/UI_crosshair" unique_id=1309014094]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -200.0
+offset_right = 200.0
+offset_bottom = 200.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.06, 0.06)
+pivot_offset = Vector2(200, 194)
+texture = ExtResource("7_krwir")
+
+[node name="ammo_count" type="Label" parent="Components/UI_crosshair" unique_id=400838109]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -214.0
+offset_top = -139.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 64
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("8_c8kf1")
+
+[node name="health" type="Label" parent="Components/UI_crosshair" unique_id=309728822]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -139.0
+offset_right = 214.0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 64
+text = "0/0"
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("13_jdt4a")
+
+[node name="Cards" type="Control" parent="Components" unique_id=1690477216]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("14_cards")
+
+[node name="button_scout" type="Button" parent="Components/Cards" unique_id=716830611]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 104.0
+offset_top = -35.0
+offset_right = 278.0
+offset_bottom = 35.5
+grow_vertical = 2
+theme_override_font_sizes/font_size = 32
+text = "Scout"
+
+[node name="button_sniper" type="Button" parent="Components/Cards" unique_id=596206226]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -87.0
+offset_top = -35.25
+offset_right = 87.0
+offset_bottom = 35.25
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 32
+text = "Sniper"
+
+[node name="button_tank" type="Button" parent="Components/Cards" unique_id=1058853048]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -301.0
+offset_top = -35.0
+offset_right = -127.0
+offset_bottom = 35.5
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_font_sizes/font_size = 32
+text = "Tank"
+
+[node name="NameEntry" type="Control" parent="Components" unique_id=661235669]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("21_nameentry")
+
+[node name="Backdrop" type="ColorRect" parent="Components/NameEntry" unique_id=661235670]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.04, 0.05, 0.08, 0.92)
+
+[node name="Center" type="CenterContainer" parent="Components/NameEntry" unique_id=661235671]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Components/NameEntry/Center" unique_id=661235672]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="Title" type="Label" parent="Components/NameEntry/Center/VBoxContainer" unique_id=661235673]
+layout_mode = 2
+theme_override_font_sizes/font_size = 44
+text = "What should we call you?"
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="Components/NameEntry/Center/VBoxContainer" unique_id=661235674]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.72, 0.76, 0.84, 1)
+theme_override_font_sizes/font_size = 18
+text = "Other players will see this above your head."
+horizontal_alignment = 1
+
+[node name="NameInput" type="LineEdit" parent="Components/NameEntry/Center/VBoxContainer" unique_id=661235675]
+custom_minimum_size = Vector2(360, 48)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+placeholder_text = "Username"
+max_length = 16
+clear_button_enabled = true
+
+[node name="Confirm" type="Button" parent="Components/NameEntry/Center/VBoxContainer" unique_id=661235676]
+custom_minimum_size = Vector2(360, 60)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Continue"
+
+[node name="Respawn_ui" type="Control" parent="Components" unique_id=1808217702]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("17_x77vg")
+
+[node name="button_respawn" type="Button" parent="Components/Respawn_ui" unique_id=1310033555]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -87.0
+offset_top = -35.25
+offset_right = 87.0
+offset_bottom = 35.25
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 32
+text = "Resapwn"
+
+[node name="Nametag" type="Label3D" parent="." unique_id=661235668]
+transform = Transform3D(-3, 0, -4.5298742e-07, 0, 3, 0, 4.5298742e-07, 0, -3, 0, 2.725298, 0)
+layers = 2
+billboard = 1
+font_size = 48
+outline_size = 8
+script = ExtResource("20_s7c8a")
